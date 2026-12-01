@@ -12,12 +12,12 @@ for i in range(32):W.append(U[I[i]]);V.append(K[I[i]])
 N=[D[(i%4)*2+i//4%2]+str(i//4+1)for i in range(32)]
 Z=(U,K,W,V)
 class X(Exception):pass
-C=[0];L=30000;T={}
+C=[0];L=[30000];T={};M={};A=[0]
 def H(p,b):
  r=u.Request(E+p,data=j.dumps(b).encode(),headers={"content-type":"application/json"})
  try:
   with u.urlopen(r)as w:return j.load(w)
- except Exception as e:sys.exit(p+":"+str(e))
+ except Exception:sys.exit(p)
 def B(t):
  b=bytearray(33);b[32]=9
  for i,c in enumerate(t.split()[0]):b[i]=(0,1,2,3,4)[".bBwW".index(c)]
@@ -34,7 +34,7 @@ def G(b,s):
     else:D(l,p+(l,),t+(a,),v+100+(5 if x%2==0 else 0),q,d)
     b[l]=0;b[a]=x;b[i]=q
   if not f and t:C.append((v,p,t))
- for i,q in enumerate(b[:32]):
+ for i,q in enumerate(b):
   if q==o or q==o+1:
    d=(0,1,2,3) if q==o+1 else ((0,1) if s==0 else (2,3))
    D(i,(i,),(),0,q,d)
@@ -64,14 +64,14 @@ def Y(b,h,t):
  return c
 def Q(b,s,a,be,p):
  C[0]+=1
- if C[0]>L:raise X
+ if C[0]>L[0]:raise X
  c,q=G(b,s)
  if not c and not q:return p-10000
  v=F(b,s)
  if v>=be:return be
  if v>a:a=v
  if not c:return a
- c.sort(reverse=True)
+ if len(c)>1:c.sort(reverse=True)
  for _,h,t in c:
   v=-Q(Y(b,h,t),1-s,-be,-a,p+1)
   if v>a:a=v
@@ -79,7 +79,7 @@ def Q(b,s,a,be,p):
  return a
 def S(b,s,d,a,be,p):
  C[0]+=1
- if C[0]>L:raise X
+ if C[0]>L[0]:raise X
  if d<=0:return Q(b,s,a,be,p)
  c,q=G(b,s)
  if not c and not q:return p-10000
@@ -92,13 +92,19 @@ def S(b,s,d,a,be,p):
  if e:
   for j,x in enumerate(m):
    if x[1]==e[3]:m[j]=(x[0]+10000,)+x[1:];break
- m.sort(reverse=True)
+ y=M.get(p)
+ if y:
+  for j,x in enumerate(m):
+   if x[1]==y:m[j]=(x[0]+5000,)+x[1:];break
+ if len(m)>1:m.sort(reverse=True)
  o=a;w=None
  for _,h,t in m:
   v=-S(Y(b,h,t),1-s,d-1,-be,-a,p+1)
   if v>a:a=v;w=h
-  if a>=be:break
- if len(T)>200000:T.clear()
+  if a>=be:
+   if not t:M[p]=h
+   break
+ if len(T)>500000:T.clear()
  T[k]=(d,a,1 if a>=be else (0 if a>o else 2),w)
  return a
 def P(m):
@@ -112,7 +118,7 @@ def P(m):
  return (0,tuple(p),tuple(t))
 def R(b,s,m):
  if len(m)==1:return m[0][1]
- C[0]=0;o=m[0][1]
+ C[0]=0;L[0]=30000 if A[0]<42000000 else 8000;o=m[0][1]
  try:
   for d in range(1,64):
    a=-10001;w=None;z=[]
@@ -123,6 +129,7 @@ def R(b,s,m):
    if w:o=w
    m=sorted(z,reverse=True)
  except X:pass
+ A[0]+=C[0]
  return o
 while 1:
  g=H("/game",{})
@@ -131,7 +138,4 @@ while 1:
   b=B(g["position"]);s=0 if g["position"].split()[1]=="b" else 1
   l=g["legal_moves"];m=[P(x)for x in l]
   h=R(b,s,m);v="".join(N[i]for i in h)
-  if v not in l:v=l[0]
   g=H("/move",{"game":g["game"],"move":v})
- print(f"game {g['game']}: {g['outcome']} by {g['reason']}",file=sys.stderr)
-print(f"done: {g.get('wins')} won, {g.get('draws')} drawn, {g.get('losses')} lost",file=sys.stderr)
