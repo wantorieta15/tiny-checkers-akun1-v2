@@ -112,7 +112,7 @@ def P(m):
  return (0,tuple(p),tuple(t))
 def R(b,s,m):
  if len(m)==1:return m[0][1]
- C[0]=0;L[0]=30000 if O[0]<36000000 else 8000;o=m[0][1]
+ C[0]=0;L[0]=30000 if O[0]<30000000 else 10000;o=m[0][1]
  try:
   for d in range(1,64):
    a=-10001;w=None;z=[]
