@@ -12,7 +12,7 @@ for i in range(32):W.append(U[I[i]]);V.append(K[I[i]])
 N=[D[(i%4)*2+i//4%2]+str(i//4+1)for i in range(32)]
 Z=(U,K,W,V)
 class X(Exception):pass
-C=[0];L=[30000];T={};M={};O=[0]
+C=[0];L=[30000];T={};O=[0]
 def H(p,b):
  r=u.Request(E+p,data=j.dumps(b).encode(),headers={"content-type":"application/json"})
  try:
@@ -92,18 +92,12 @@ def S(b,s,d,a,be,p):
  if e:
   for j,x in enumerate(m):
    if x[1]==e[3]:m[j]=(x[0]+10000,)+x[1:];break
- y=M.get(p)
- if y:
-  for j,x in enumerate(m):
-   if x[1]==y:m[j]=(x[0]+5000,)+x[1:];break
  if len(m)>1:m.sort(reverse=True)
  o=a;w=None
  for _,h,t in m:
   v=-S(Y(b,h,t),1-s,d-1,-be,-a,p+1)
   if v>a:a=v;w=h
-  if a>=be:
-   if not t:M[p]=h
-   break
+  if a>=be:break
  if len(T)>500000:T.clear()
  T[k]=(d,a,1 if a>=be else (0 if a>o else 2),w)
  return a
@@ -118,7 +112,7 @@ def P(m):
  return (0,tuple(p),tuple(t))
 def R(b,s,m):
  if len(m)==1:return m[0][1]
- C[0]=0;L[0]=30000 if O[0]<42000000 else 8000;o=m[0][1]
+ C[0]=0;L[0]=30000 if O[0]<36000000 else 8000;o=m[0][1]
  try:
   for d in range(1,64):
    a=-10001;w=None;z=[]
