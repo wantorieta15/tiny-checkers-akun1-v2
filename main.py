@@ -12,7 +12,7 @@ for i in range(32):W.append(U[I[i]]);V.append(K[I[i]])
 N=[D[(i%4)*2+i//4%2]+str(i//4+1)for i in range(32)]
 Z=(U,K,W,V)
 class X(Exception):pass
-C=[0];L=[30000];T={};M={};A=[0]
+C=[0];L=[30000];T={};M={};O=[0]
 def H(p,b):
  r=u.Request(E+p,data=j.dumps(b).encode(),headers={"content-type":"application/json"})
  try:
@@ -118,7 +118,7 @@ def P(m):
  return (0,tuple(p),tuple(t))
 def R(b,s,m):
  if len(m)==1:return m[0][1]
- C[0]=0;L[0]=30000 if A[0]<42000000 else 8000;o=m[0][1]
+ C[0]=0;L[0]=30000 if O[0]<42000000 else 8000;o=m[0][1]
  try:
   for d in range(1,64):
    a=-10001;w=None;z=[]
@@ -129,7 +129,7 @@ def R(b,s,m):
    if w:o=w
    m=sorted(z,reverse=True)
  except X:pass
- A[0]+=C[0]
+ O[0]+=C[0]
  return o
 while 1:
  g=H("/game",{})
